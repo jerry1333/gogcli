@@ -14,6 +14,7 @@ type ManifestFilter struct {
 	Extras          bool
 	ExtraTypes      []string
 	SkipUrls        []string
+	SkipIds			[]string
 	HasUrls         []string
 	Intersections   []ManifestFilter
 	hasUrlsRegexes  []*regexp.Regexp
@@ -22,7 +23,7 @@ type ManifestFilter struct {
 	skipUrlsOnce    sync.Once
 }
 
-func NewManifestFilter(titles []string, oses []string, languages []string, tags []string, installers bool, extras bool, extraTypes []string, skipUrls []string, hasUrls []string) ManifestFilter {
+func NewManifestFilter(titles []string, oses []string, languages []string, tags []string, installers bool, extras bool, extraTypes []string, skipUrls []string,skipIds []string, hasUrls []string) ManifestFilter {
 	newFilter := ManifestFilter{
 		Titles:          titles,
 		Oses:            oses,
@@ -32,6 +33,7 @@ func NewManifestFilter(titles []string, oses []string, languages []string, tags 
 		Extras:          extras,
 		ExtraTypes:      extraTypes,
 		SkipUrls:        skipUrls,
+		SkipIds:         skipIds,
 		HasUrls:         hasUrls,
 		Intersections:   []ManifestFilter{},
 		skipUrlsRegexes: []*regexp.Regexp{},
@@ -50,6 +52,7 @@ func (f *ManifestFilter) Copy() *ManifestFilter {
 		f.Extras,
 		f.ExtraTypes,
 		f.SkipUrls,
+		f.SkipIds,
 		f.HasUrls,
 	)
 	return &newFilter
@@ -63,6 +66,17 @@ func (f *ManifestFilter) AddSkipUrl(url string) *ManifestFilter {
 	}
 	newFilter := f.Copy()
 	newFilter.SkipUrls = append(newFilter.SkipUrls, url)
+	return newFilter
+}
+
+func (f *ManifestFilter) AddSkipId(id string) *ManifestFilter {
+	for _, skipId := range f.SkipIds {
+		if id == skipId {
+			return f
+		}
+	}
+	newFilter := f.Copy()
+	newFilter.SkipIds = append(newFilter.SkipIds, id)
 	return newFilter
 }
 
@@ -111,6 +125,7 @@ func (f *ManifestFilter) IsEmpty() bool {
 	isEmpty = isEmpty && len((*f).Languages) == 0 && len((*f).Tags) == 0
 	isEmpty = isEmpty && len((*f).ExtraTypes) == 0 && len((*f).Intersections) == 0
 	isEmpty = isEmpty && len((*f).SkipUrls) == 0
+	isEmpty = isEmpty && len((*f).SkipIds) == 0
 	isEmpty = isEmpty && len((*f).HasUrls) == 0
 	return isEmpty
 }
@@ -148,6 +163,10 @@ func (f *ManifestFilter) Intersect(other ManifestFilter) *ManifestFilter {
 	if len(newFilter.SkipUrls) == 0 {
 		newFilter.SkipUrls = otherCopy.SkipUrls
 		otherCopy.SkipUrls = []string{}
+	}
+	if len(newFilter.SkipIds) == 0 {
+		newFilter.SkipIds = otherCopy.SkipIds
+		otherCopy.SkipIds = []string{}
 	}
 	if len(newFilter.HasUrls) == 0 {
 		newFilter.HasUrls = otherCopy.HasUrls
