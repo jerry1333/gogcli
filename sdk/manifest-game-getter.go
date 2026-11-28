@@ -102,8 +102,12 @@ func OwnedGamePagesToManifestGames(done <-chan struct{}, ownedGamesPageCh <-chan
 						continue
 					}
 
-					if len(skipIds) > 0 && (strings.Contains(skipIds, strconv.Itoa(product.Id))) {
-						continue
+					if len(skipIds) > 0 {
+						for _, skipId := range skipIds {
+							if skipId == strconv.Itoa(product.Id) {
+								continue
+							}
+						}
 					}
 
 					gameCh <- ManifestGameResult{
