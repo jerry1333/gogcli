@@ -101,7 +101,7 @@ func OwnedGamePagesToManifestGames(done <-chan struct{}, ownedGamesPageCh <-chan
 						continue
 					}
 
-					if len(skipIds) > 0 && (contains(skipIds, product.Id)) {
+					if len(skipIds) > 0 && (strings.Contains(skipIds, product.Id)) {
 						continue
 					}
 
