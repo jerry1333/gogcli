@@ -361,8 +361,20 @@ func (g *ManifestGame) FillMissingFileInfo(fileKind string, fileName string, fil
 func (g *ManifestGame) PassesFilter(filter ManifestFilter) bool {
 	titles := filter.Titles
 	tags := filter.Tags
+	skipIds := filter.SkipIds
+	isInSkipIds := false
+
+	if len(skipIds) > 0 {
+		for _, skipId := range skipIds {
+			if skipId == fmt.Sprintf("%d", g.Id) {
+				isInSkipIds = true;
+			}
+		}
+	}
+	
 	hasTitleTerm := len(titles) == 0 || (*g).HasTitleTerms(titles)
 	hasOneOfTags := len(tags) == 0 || (*g).HasOneOfTags(tags)
+
 	hasUrl := len(filter.HasUrls) == 0
 	if len(filter.HasUrls) > 0 {
 		hasUrlFn := filter.GetHasUrlFn()
@@ -373,7 +385,7 @@ func (g *ManifestGame) PassesFilter(filter ManifestFilter) bool {
 			}
 		}
 	}
-	return hasTitleTerm && hasOneOfTags && hasUrl
+	return hasTitleTerm && hasOneOfTags && hasUrl && !isInSkipList
 }
 
 func (g *ManifestGame) TrimFilesFromFilter(filter ManifestFilter) {
