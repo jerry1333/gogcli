@@ -46,7 +46,13 @@ func (s *Sdk) getUrlBodyReader(url string, fnCall string, retriesLeft int64) (Bo
 
 	if r.StatusCode < 200 || r.StatusCode >= 300 {
 		if r.StatusCode == 404 {
-			return nil,nil
+			return BodyReaderReply{
+				BodyHandle: nil,
+				BodyLength: int64(-1),
+				FinalUrl: "",
+				StatusCode: -1,
+				RetriesLeft: retriesLeft,
+			}, nil
 		}
 		if r.StatusCode >= 500 && retriesLeft > 0 {
 			r.Body.Close()
