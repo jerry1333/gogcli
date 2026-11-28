@@ -1,4 +1,4 @@
-name: Upload Go test results
+name: Build and add artifacts
 
 on: [push]
 env:
@@ -18,10 +18,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v6
     - name: Build
-      run: go build -o ${{ matrix.os }}
+      run: go build
 
     - name: Add build artifact
       uses: actions/upload-artifact@v4
       with:
-        name: ${{ matrix.os }}
-        path: ${{ matrix.os }}
+        name: gogcli-${{ matrix.os }}
+        path: gogcli
