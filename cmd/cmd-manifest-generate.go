@@ -86,7 +86,7 @@ func generateManifestGenerateCmd() *cobra.Command {
 	manifestGenerateCmd.Flags().BoolVarP(&extras, "extras", "e", true, "Whether to incluse extras")
 	manifestGenerateCmd.Flags().StringArrayVarP(&extraTypeFilters, "extratype", "x", []string{}, "If you want to include only extras whole type contain one of the given strings. Look at full generated manifest without this flag to figure out valid types")
 	manifestGenerateCmd.Flags().StringArrayVarP(&skipUrlFilters, "skip-url", "v", []string{}, "Regex of file urls that should be skipped")
-	manifestGenerateCmd.Flags().StringArrayVarP(&skipIdsFilters, "skip-id", "v", []string{}, "Id that should be skipped")
+	manifestGenerateCmd.Flags().StringArrayVarP(&skipIdsFilters, "skip-id", "c", []string{}, "Id that should be skipped")
 	manifestGenerateCmd.Flags().StringArrayVarP(&hasUrlFilters, "has-url", "j", []string{}, "Regex of file urls that should match at least one of the game's installer files")
 	manifestGenerateCmd.Flags().IntVarP(&concurrency, "concurrency", "r", 4, "Maximum number of concurrent requests that will be made on the GOG api")
 	manifestGenerateCmd.Flags().IntVarP(&pause, "pause", "s", 200, "Number of milliseconds to wait between batches of api calls")
