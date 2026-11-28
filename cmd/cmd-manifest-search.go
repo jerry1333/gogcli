@@ -59,7 +59,7 @@ func generateManifestSearchCmd() *cobra.Command {
 	manifestSearchCmd.Flags().BoolVarP(&extras, "extras", "e", true, "Whether to include extras")
 	manifestSearchCmd.Flags().StringArrayVarP(&extraTypeFilters, "extra-type", "x", []string{}, "If you want to include only extras whole type contain one of the given strings. Look at full generated manifest without this flag to figure out valid types")
 	manifestSearchCmd.Flags().StringArrayVarP(&skipUrlFilters, "skip-url", "v", []string{}, "Regex of file urls that should be skipped")
-	manifestSearchCmd.Flags().StringArrayVarP(&skipIdsFilters, "skip-id", "v", []string{}, "Id that should be skipped")
+	manifestSearchCmd.Flags().StringArrayVarP(&skipIdsFilters, "skip-id", "c", []string{}, "Id that should be skipped")
 	manifestSearchCmd.Flags().StringArrayVarP(&hasUrlFilters, "has-url", "j", []string{}, "Regex of file urls that should match at least one of the game's installer files")
 	manifestSearchCmd.Flags().StringVarP(&file, "file", "f", "search.json", "File to output the search in")
 	manifestSearchCmd.Flags().BoolVarP(&terminalOutput, "terminal", "t", true, "If set to true, the search will be output on the terminal instead of in a file")
