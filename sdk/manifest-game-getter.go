@@ -104,7 +104,7 @@ func OwnedGamePagesToManifestGames(done <-chan struct{}, ownedGamesPageCh <-chan
 
 					if len(skipIds) > 0 {
 						for _, skipId := range skipIds {
-							if skipId == strconv.Itoa(product.Id) {
+							if skipId == fmt.Sprintf("%d", product.Id) {
 								continue
 							}
 						}
