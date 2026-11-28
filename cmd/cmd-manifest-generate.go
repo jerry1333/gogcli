@@ -15,7 +15,7 @@ func generateManifestGenerateCmd() *cobra.Command {
 	var extras bool
 	var extraTypeFilters []string
 	var skipUrlFilters []string
-	var skipIdsFilter []string
+	var skipIdsFilters []string
 	var hasUrlFilters []string
 	var concurrency int
 	var pause int
@@ -44,7 +44,7 @@ func generateManifestGenerateCmd() *cobra.Command {
 				extras,
 				extraTypeFilters,
 				skipUrlFilters,
-				skipIdsFilter,
+				skipIdsFilters,
 				hasUrlFilters,
 			)
 			progressFn := PersistManifestProgress(progressFile)
