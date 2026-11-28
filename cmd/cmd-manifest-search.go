@@ -17,7 +17,7 @@ func generateManifestSearchCmd() *cobra.Command {
 	var extras bool
 	var extraTypeFilters []string
 	var skipUrlFilters []string
-	var skipIdsFilter []string
+	var skipIdsFilters []string
 	var hasUrlFilters []string
 	var file string
 	var terminalOutput bool
@@ -40,7 +40,7 @@ func generateManifestSearchCmd() *cobra.Command {
 				extras,
 				extraTypeFilters,
 				skipUrlFilters,
-				skipIdsFilter,
+				skipIdsFilters,
 				hasUrlFilters,
 			)
 			m.Filter = *(f.Intersect(m.Filter))
