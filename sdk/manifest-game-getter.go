@@ -69,6 +69,8 @@ func OwnedGamePagesToManifestGames(done <-chan struct{}, ownedGamesPageCh <-chan
 	go func() {
 		defer close(gameCh)
 		titles := filter.Titles
+		skipIds := filter.SkipIds
+		
 		for true {
 			select {
 			case pageRes, ok := <- ownedGamesPageCh:
@@ -96,6 +98,10 @@ func OwnedGamePagesToManifestGames(done <-chan struct{}, ownedGamesPageCh <-chan
 					}
 
 					if len(titles) > 0 && (!game.HasTitleTerms(titles)) {
+						continue
+					}
+
+					if len(skipIds) > 0 && (contains(skipIds, product.Id)) {
 						continue
 					}
 
