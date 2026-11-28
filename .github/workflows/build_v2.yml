@@ -24,4 +24,4 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: gogcli-${{ matrix.os }}
-        path: gogcli
+        path: gogcli${{ case(startsWith(matrix.os,'windows'), '.exe', '') }}
