@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"strconv"
 	"sync"
 	"time"
 )
@@ -101,7 +102,7 @@ func OwnedGamePagesToManifestGames(done <-chan struct{}, ownedGamesPageCh <-chan
 						continue
 					}
 
-					if len(skipIds) > 0 && (strings.Contains(skipIds, product.Id)) {
+					if len(skipIds) > 0 && (strings.Contains(skipIds, strconv.Itoa(product.Id))) {
 						continue
 					}
 
