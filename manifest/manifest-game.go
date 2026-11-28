@@ -385,7 +385,7 @@ func (g *ManifestGame) PassesFilter(filter ManifestFilter) bool {
 			}
 		}
 	}
-	return hasTitleTerm && hasOneOfTags && hasUrl && !isInSkipList
+	return hasTitleTerm && hasOneOfTags && hasUrl && !isInSkipIds
 }
 
 func (g *ManifestGame) TrimFilesFromFilter(filter ManifestFilter) {
